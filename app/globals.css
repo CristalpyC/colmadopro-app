@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #FAF7F2; /* Crema/Marfil Mostrador de Colmado */
+  --foreground: #1E293B; /* Slate-800 elegante */
+  
+  /* Paleta Colmado Chic */
+  --rojo-cervecero: #D92626;
+  --azul-bandera: #1E3A8A;
+  --verde-palma: #16A34A;
+  --blanco-puro: #FFFFFF;
+  --borde-suave: #E5E0D8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-handwriting: 'Caveat', cursive, sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(#E8E3DA 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
+
+/* --- "LA MASCOTA DIGITAL" - LIBRETA DE FIADO ESTILO COLMADO --- */
+.mascota-card {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid #E2DCD2;
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px -2px rgba(30, 58, 138, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mascota-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -4px rgba(30, 58, 138, 0.1), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* Borde superior estilo espiral / perforaciones de libreta */
+.mascota-card-header {
+  background-color: #1E3A8A;
+  color: #FFFFFF;
+  position: relative;
+}
+
+.mascota-notebook-pattern {
+  background-image: linear-gradient(to bottom, transparent 92%, #F1ECE3 92%);
+  background-size: 100% 28px;
+}
+
+.mascota-spiral-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #1E3A8A 0px,
+    #1E3A8A 12px,
+    #D92626 12px,
+    #D92626 16px,
+    #FFFFFF 16px,
+    #FFFFFF 22px
+  );
+  opacity: 0.9;
+}
+
+.mascota-red-margin {
+  border-left: 2px solid rgba(217, 38, 38, 0.25);
+}
+
+/* Badges redondeados para ud/lb */
+.badge-unit-ud {
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.badge-unit-lb {
+  background-color: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+/* Animaciones suaves */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
